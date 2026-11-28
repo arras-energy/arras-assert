@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.dynamic]
+dependencies = {file=["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["assert*"]
+
+[project]
+name = "arras-assert"
+version = "0.0.0"
+description = "Arras Energy GridLAB-D assert module"
+authors = [
+    {name = "David P. Chassin <dchassin@eudoxys.com>"},
+    ]
+maintainers = [
+    {name = "David P. Chassin <dchassin@eudoxys.com>"},
+    ]
+readme = "README.md"
+requires-python = "== 3.12.*"
+keywords = ["github","python","arras","gridlabd","assert"]
+license = "MIT"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3 :: Only",
+    ]
+dynamic=["dependencies"]
+
+[project.urls]
+Homepage = "https://github.com/arras-energy/arras-assert"
+Documentation = "https://arras-energy.github.io/arras-assert"
+Repository = "https://github.com/arras-energy/arras-assert.git"
+Issues = "https://github.com/arras-energy/arras-assert/issues"
+
+# the gridlabd assert module (see arras.model.MODULE_ENTRY_POINTS)
+[project.entry-points."arras.modules"]
+assert = "assert:load"
+
+[tool.pytest.ini_options]
+testpaths = ["src/assert/_test"]
+
+# Test coverage (CI runs `pytest --cov`; needs pytest-cov)
+[tool.coverage.run]
+source_pkgs = ["assert"]
+omit = ["*/assert/_test/*", "*/assert/_validate/*"]
+branch = true
+relative_files = true
+
+[tool.coverage.paths]
+# CI installs non-editable: report site-packages files as the source tree
+source = ["src/assert/","*/site-packages/assert/"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+precision = 1

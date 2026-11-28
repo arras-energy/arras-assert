@@ -1,0 +1,4 @@
+# The Arras Energy GridLAB-D engine (the assert module uses its model,
+# classes, modules, runner, and find expressions); the standard library
+# otherwise
+arras @ git+https://github.com/arras-energy/arras
