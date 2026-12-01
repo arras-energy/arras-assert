@@ -60,12 +60,13 @@ pip install -e . pytest pytest-cov
 pytest --cov                                        # tests, with coverage
 python3 src/assert/_validate/validate_classes.py    # classes against gridlabd's
 python3 .github/check_manifest.py                   # MANIFEST.md covers every file
+python3 .github/datamodel.py                        # DATAMODEL.json and DATAMODEL.md from the classes
 make docs                                           # documentation in docs/
 ```
 
 To test with an `arras` working copy rather than its `main`, install it first (`pip install -e ../arras`); `pip` keeps it. See `src/assert/_test/README.md` for what the tests check and `src/assert/_validate/README.md` for the validation. The coverage report for `main` is published at https://arras-energy.github.io/arras-assert/coverage/.
 
-Contributors: see [CONTRIBUTING.md](CONTRIBUTING.md). The design and its decisions are in [DESIGN.md](DESIGN.md), and a map of the files in [MANIFEST.md](MANIFEST.md).
+Contributors: see [CONTRIBUTING.md](CONTRIBUTING.md). The design and its decisions are in [DESIGN.md](DESIGN.md), a map of the files in [MANIFEST.md](MANIFEST.md), and the data dictionary of the classes in [DATAMODEL.json](DATAMODEL.json), with its Mermaid diagrams in [DATAMODEL.md](DATAMODEL.md).
 
 ## Source Code Repositories
 

@@ -2,6 +2,7 @@
 
 - [x] Move the `assert` package from `arras` to its own distribution (see `DESIGN.md` group 1)
 - [x] Class validation against gridlabd's JSON (see `src/assert/_validate/`)
+- [x] Data dictionary `DATAMODEL.json` and its Mermaid diagrams `DATAMODEL.md`, maintained by `.github/datamodel.py` (decision 1.8, #1)
 - [ ] First release (`YEAR.MONTH.0`), after the `arras` change that installs modules on demand is on its `main`
 - [ ] Create the `approved` label and enable GitHub Pages (source: GitHub Actions)
 
